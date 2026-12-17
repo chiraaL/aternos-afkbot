@@ -26,7 +26,9 @@ function createAFKBot() {
 	const bot = mineflayer.createBot({
 		host: CONFIG.host,
 		port: CONFIG.port,
+		version: "1.21.4",
 		username: CONFIG.username
+		
 	});
 
 
