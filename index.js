@@ -10,7 +10,7 @@ const frases = [
 	'liberenme por favor',
 	'NO HICE NADA!',
 	'AYUDA',
-	'DEJENME SALIR'
+	'DEJENME SALIR',
 	'ASDJ APEOFJASDPKFJM AKPFNADSKLF NAS',
 	'NO QUIERO SEGUIR ACA'
 ];
