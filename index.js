@@ -3,7 +3,13 @@ const mineflayer = require('mineflayer');
 const CONFIG = require("./config.json");
 
 let connected = false;
+let chatInterval = null;
 const actions = ['forward', 'back', 'left', 'right', 'jump'];
+const frases = [
+	'puto el que lee',
+	'liberenme por favor',
+	'NO HICE NADA!'
+];
 const sleep = ms=> new Promise(resovle=> setTimeout(resovle, ms));
 const getRandom = array=> array[Math.floor(Math.random() * (array.length - 0)) + 0];
 const cLog = (msg, ...args) => {
@@ -17,6 +23,10 @@ const cLog = (msg, ...args) => {
 async function reconnect() {
 	console.log(`Trying to reconnect in ${CONFIG.retryTimes.text}...\n`);
 	connected = false;
+	if (chatInterval) {
+		clearInterval(chatInterval);
+		chatInterval = null;
+	}
 
 
 	await sleep(CONFIG.retryTimes.ms);
@@ -34,6 +44,13 @@ function createAFKBot() {
 
 	bot.on('spawn', () => {
 		connected = true;
+
+		if (chatInterval) clearInterval(chatInterval);
+		chatInterval = setInterval(() => {
+			if (connected) {
+				bot.chat(getRandom(frases));
+			}
+		}, 1800000); // 15 minutos (900000 ms)
 		
 		async function doMoving() {
 			if(connected) {
