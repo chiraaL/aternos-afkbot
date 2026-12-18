@@ -6,9 +6,13 @@ let connected = false;
 let chatInterval = null;
 const actions = ['forward', 'back', 'left', 'right', 'jump'];
 const frases = [
-	'puto el que lee',
+	'POR FAVOR YA NO AGUANTO',
 	'liberenme por favor',
-	'NO HICE NADA!'
+	'NO HICE NADA!',
+	'AYUDA',
+	'DEJENME SALIR'
+	'ASDJ APEOFJASDPKFJM AKPFNADSKLF NAS',
+	'NO QUIERO SEGUIR ACA'
 ];
 const sleep = ms=> new Promise(resovle=> setTimeout(resovle, ms));
 const getRandom = array=> array[Math.floor(Math.random() * (array.length - 0)) + 0];
@@ -50,7 +54,7 @@ function createAFKBot() {
 			if (connected) {
 				bot.chat(getRandom(frases));
 			}
-		}, 1800000); // 15 minutos (900000 ms)
+		}, 900000); // 15 minutos (900000 ms)
 		
 		async function doMoving() {
 			if(connected) {
